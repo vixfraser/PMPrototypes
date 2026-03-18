@@ -29,3 +29,11 @@ income-verification hypothesis in the ClearScore offers journey.
 Open `index.html` in a browser.
 
 No build tooling or dependencies are required.
+
+Or start a local server with one command:
+
+```bash
+npm run prototype
+```
+
+Then open `http://localhost:8000`.
