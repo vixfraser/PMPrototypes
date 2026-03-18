@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Open Banking Income Verification Prototype</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">Prototype brief</p>
+        <h1>Open Banking Income Verification</h1>
+      </div>
+      <div class="telemetry" aria-live="polite">
+        <p><strong>Connect taps:</strong> <span id="connect-count">0</span></p>
+        <p><strong>Manual taps:</strong> <span id="manual-count">0</span></p>
+      </div>
+    </header>
+
+    <section class="screen active" id="screen-ask" aria-labelledby="ask-title">
+      <div class="screen-meta">
+        <p class="screen-label">Screen 1 — The ask</p>
+        <h2 id="ask-title">Replace income entry with a clear value exchange</h2>
+      </div>
+
+      <div class="variant-switch" role="radiogroup" aria-label="Copy variant">
+        <p>Test copy variant:</p>
+        <label>
+          <input type="radio" name="copy-variant" value="friction" checked>
+          A: Lead with friction reduction
+        </label>
+        <label>
+          <input type="radio" name="copy-variant" value="certainty">
+          B: Lead with certainty
+        </label>
+      </div>
+
+      <article class="panel">
+        <div class="bank-chip" aria-label="Connected bank brand">
+          <span class="logo" aria-hidden="true">B</span>
+          <span>Barclays</span>
+        </div>
+        <h3 id="ask-headline">Skip the income form</h3>
+        <p id="ask-subcopy">
+          We can check your income directly from your bank in around 30 seconds.
+          No typing and no paperwork.
+        </p>
+        <ul id="ask-benefits">
+          <li>We only check income details needed for offer matching.</li>
+          <li>You see offers you're more likely to get, not just generic matches.</li>
+          <li>We never store your banking login details.</li>
+          <li>It's your choice: connect now or enter income manually.</li>
+        </ul>
+        <div class="actions">
+          <button class="btn btn-primary" id="connect-bank">Connect my bank</button>
+          <button class="btn btn-secondary" id="manual-entry">Enter income manually</button>
+        </div>
+        <p class="helper" id="manual-helper">
+          Manual entry flow intentionally not built in this prototype.
+        </p>
+      </article>
+    </section>
+
+    <section class="screen" id="screen-progress" aria-labelledby="progress-title">
+      <div class="screen-meta">
+        <p class="screen-label">Screen 2 — Verification in progress</p>
+        <h2 id="progress-title">Verifying your income details</h2>
+      </div>
+
+      <article class="panel">
+        <p>Checking <strong>income only</strong> from your Barclays transactions.</p>
+        <p class="safe-copy">This is a soft check and does not affect your credit score.</p>
+        <div class="progress-wrap" aria-hidden="true">
+          <div class="progress-bar" id="progress-bar"></div>
+        </div>
+        <ol class="progress-steps" id="progress-steps">
+          <li class="pending">Reading recent salary deposits</li>
+          <li class="pending">Confirming average monthly net income</li>
+          <li class="pending">Updating your offers panel</li>
+        </ol>
+      </article>
+    </section>
+
+    <section class="screen" id="screen-confirmed" aria-labelledby="confirmed-title">
+      <div class="screen-meta">
+        <p class="screen-label">Screen 3 — Verification confirmed</p>
+        <h2 id="confirmed-title">Income successfully verified</h2>
+      </div>
+
+      <article class="panel">
+        <p class="income-value">Income confirmed: <strong>£2,800/month net</strong></p>
+        <p>
+          Your panel now includes <strong>income-verified offers</strong> so you can focus on
+          options with stronger availability confidence.
+        </p>
+        <button class="btn btn-primary" id="see-offers">See your offers</button>
+      </article>
+    </section>
+
+    <section class="screen" id="screen-panel" aria-labelledby="panel-title">
+      <div class="screen-meta">
+        <p class="screen-label">Screen 4 — Panel with verified signal</p>
+        <h2 id="panel-title">Your credit card offers</h2>
+      </div>
+
+      <div class="offer-grid">
+        <article class="offer-card verified">
+          <header>
+            <h3>Barclaycard Platinum Purchase</h3>
+            <span class="badge">Income Verified</span>
+          </header>
+          <p><strong>APR:</strong> 19.9% variable</p>
+          <p><strong>Credit limit:</strong> Up to £3,500</p>
+          <p class="offer-note">Triple-locked offer with verified income signal</p>
+        </article>
+
+        <article class="offer-card standard">
+          <header>
+            <h3>Capital One Classic</h3>
+            <span class="muted-tag">Standard match</span>
+          </header>
+          <p><strong>APR:</strong> 24.9% variable</p>
+          <p><strong>Credit limit:</strong> Up to £1,500</p>
+          <p class="offer-note">Not income verified</p>
+        </article>
+      </div>
+
+      <article class="legend">
+        <h3>What changed after verification?</h3>
+        <p>
+          <span class="badge">Income Verified</span> offers use your confirmed net income.
+          Standard matches do not carry this verification marker.
+        </p>
+      </article>
+
+      <button class="btn btn-secondary" id="restart-flow">Run prototype again</button>
+    </section>
+
+    <section class="panel log-panel">
+      <h2>Interaction log (prototype aid)</h2>
+      <p>Use this to observe which option users choose on Screen 1.</p>
+      <ul id="interaction-log"></ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
